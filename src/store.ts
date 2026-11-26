@@ -1,0 +1,3 @@
+import {create} from 'zustand';
+type Theme='light'|'dark';interface UIState{theme:Theme;color:string;setTheme:(v:Theme)=>void;setColor:(v:string)=>void;toast:string;notify:(v:string)=>void}
+export const useUI=create<UIState>((set)=>({theme:localStorage.getItem('theme')==='dark'?'dark':'light',color:localStorage.getItem('color')||'#087f72',toast:'',setTheme:v=>{localStorage.setItem('theme',v);document.documentElement.classList.toggle('dark',v==='dark');set({theme:v})},setColor:v=>{localStorage.setItem('color',v);set({color:v})},notify:v=>{set({toast:v});setTimeout(()=>set({toast:''}),2600)}}));
